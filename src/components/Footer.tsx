@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import { CAMPAIGN_CONFIG } from "@/data/campaign";
@@ -6,9 +8,20 @@ import {
   PresidentialSeal,
   StarMotif,
 } from "@/components/CampaignMarks";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export function Footer() {
-  const { footer, candidate, navigation } = CAMPAIGN_CONFIG;
+  const { candidate } = CAMPAIGN_CONFIG;
+  const { t } = useLanguage();
+
+  const navItems = [
+    { label: t.nav.campaign, href: "/#hero" },
+    { label: t.nav.meetVini, href: "/#meet-the-president" },
+    { label: t.nav.thePlan, href: "/#the-plan" },
+    { label: t.nav.meetTeam, href: "/team" },
+    { label: t.nav.ideasBox, href: "/#ideas-box" },
+  ];
 
   return (
     <footer className="bg-[#101D35] text-[#F6F1E8] border-t border-[#D6AD60]/30">
@@ -16,26 +29,27 @@ export function Footer() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-8">
             <p className="font-mono text-xs uppercase tracking-[0.28em] text-[#D6AD60]">
-              ★ {candidate.organization} • {candidate.term}
+              ★ {candidate.organization} • {t.profile.term}
             </p>
-            <h2 className="mt-4 font-display text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#FFFFFF] leading-[1.02]">
-              {footer.headline}
+            <h2 className="mt-4 font-display text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#FFFFFF] leading-[1.06]">
+              {t.footer.headline}
             </h2>
             <p className="mt-4 text-base sm:text-lg text-[#F6F1E8]/80 max-w-2xl">
-              {footer.subtext}
+              {t.footer.subtext}
             </p>
           </div>
 
-          <div className="lg:col-span-4 flex lg:justify-end">
+          <div className="lg:col-span-4 flex flex-col items-start lg:items-end gap-4">
             <div className="inline-flex items-center gap-5 border border-[#D6AD60]/35 bg-[#0B1527] p-5">
               <PresidentialSeal variant="dark" className="h-16 w-16 shrink-0" />
               <div>
                 <CampaignWordmark variant="light" />
                 <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#F6F1E8]/60">
-                  Executive Office
+                  {t.footer.executiveOffice}
                 </p>
               </div>
             </div>
+            <LanguageSwitcher />
           </div>
         </div>
 
@@ -46,7 +60,7 @@ export function Footer() {
             aria-label="Footer navigation"
             className="flex flex-wrap items-center gap-6"
           >
-            {navigation.map((item) => (
+            {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -58,7 +72,7 @@ export function Footer() {
           </nav>
 
           <p className="border border-[#D6AD60]/30 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-[#D6AD60]">
-            {footer.paidForBy}
+            {t.footer.paidForBy}
           </p>
         </div>
       </div>

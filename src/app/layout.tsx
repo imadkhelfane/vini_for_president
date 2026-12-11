@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
-import { Playfair_Display, DM_Sans, JetBrains_Mono } from "next/font/google";
+import {
+  Playfair_Display,
+  DM_Sans,
+  JetBrains_Mono,
+  Noto_Sans_Arabic,
+} from "next/font/google";
 import "./globals.css";
 import { CAMPAIGN_CONFIG } from "@/data/campaign";
+import { LanguageProvider } from "@/components/LanguageProvider";
 
 const playfairDisplay = Playfair_Display({
   subsets: ["latin"],
@@ -25,6 +31,13 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const notoSansArabic = Noto_Sans_Arabic({
+  subsets: ["arabic"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-arabic",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: CAMPAIGN_CONFIG.siteTitle,
   description: CAMPAIGN_CONFIG.siteDescription,
@@ -43,10 +56,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfairDisplay.variable} ${dmSans.variable} ${jetbrainsMono.variable} scroll-smooth`}
+      className={`${playfairDisplay.variable} ${dmSans.variable} ${jetbrainsMono.variable} ${notoSansArabic.variable} scroll-smooth`}
     >
       <body className="min-h-screen bg-[#F6F1E8] text-[#171717] font-sans antialiased selection:bg-[#D6AD60] selection:text-[#101D35]">
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );

@@ -1,11 +1,16 @@
+"use client";
+
 import React from "react";
 import { CAMPAIGN_CONFIG } from "@/data/campaign";
 import { Reveal } from "@/components/Reveal";
 import { SectionDivider } from "@/components/CampaignMarks";
 import { ViniPortrait } from "@/components/ViniPortrait";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export function MeetPresidentSection() {
-  const { candidate, profile, agenda } = CAMPAIGN_CONFIG;
+  const { t, locale } = useLanguage();
+  const { candidate } = CAMPAIGN_CONFIG;
+  const { profile, agenda } = t;
 
   return (
     <section
@@ -19,12 +24,12 @@ export function MeetPresidentSection() {
               <p className="font-mono text-xs uppercase tracking-[0.28em] text-[#101D35]/70">
                 {profile.eyebrow}
               </p>
-              <h2 className="mt-3 font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#101D35] leading-[1.04]">
+              <h2 className="mt-3 font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#101D35] leading-[1.06]">
                 {profile.title}
               </h2>
             </div>
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#101D35]/70">
-              {candidate.term}
+              {profile.term}
             </p>
           </div>
         </Reveal>
@@ -41,26 +46,26 @@ export function MeetPresidentSection() {
               <dl className="mt-5 divide-y divide-[#101D35]/15 border-t border-[#101D35]/15">
                 <div className="flex items-center justify-between gap-4 py-3">
                   <dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#171717]/60 shrink-0">
-                    Name
+                    {profile.nameLabel}
                   </dt>
-                  <dd className="font-display text-base font-bold text-[#101D35] text-right">
-                    {candidate.name}
+                  <dd className="font-display text-base font-bold text-[#101D35] text-end">
+                    {locale === "ar" ? "فيني" : candidate.name}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-4 py-3">
                   <dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#171717]/60 shrink-0">
-                    Position
+                    {profile.positionLabel}
                   </dt>
-                  <dd className="font-sans text-sm font-semibold text-[#101D35] text-right">
-                    {candidate.position}
+                  <dd className="font-sans text-sm font-semibold text-[#101D35] text-end">
+                    {profile.positionValue}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-4 py-3">
                   <dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#171717]/60 shrink-0">
-                    Organization
+                    {profile.orgLabel}
                   </dt>
-                  <dd className="font-sans text-sm font-semibold text-[#101D35] text-right">
-                    {candidate.organization}
+                  <dd className="font-sans text-sm font-semibold text-[#101D35] text-end">
+                    {profile.orgValue}
                   </dd>
                 </div>
               </dl>
@@ -75,7 +80,7 @@ export function MeetPresidentSection() {
                   <p
                     key={idx}
                     className={
-                      idx === 0
+                      idx === 0 && locale !== "ar"
                         ? "first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-5xl first-letter:font-bold first-letter:leading-none first-letter:text-[#101D35]"
                         : ""
                     }

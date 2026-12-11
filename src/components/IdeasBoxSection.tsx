@@ -1,10 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
-import { CAMPAIGN_CONFIG, IDEA_CATEGORIES, type IdeaCategory } from "@/data/campaign";
+import { IDEA_CATEGORIES, type IdeaCategory } from "@/data/campaign";
 import { validateIdeaSubmission } from "@/lib/validation";
 import { Reveal } from "@/components/Reveal";
 import { PresidentialSeal, StarMotif } from "@/components/CampaignMarks";
+import { useLanguage } from "@/components/LanguageProvider";
 
 interface FormState {
   title: string;
@@ -25,7 +26,8 @@ const INITIAL_FORM: FormState = {
 };
 
 export function IdeasBoxSection() {
-  const { ideasBox } = CAMPAIGN_CONFIG;
+  const { t } = useLanguage();
+  const { ideasBox } = t;
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [serverError, setServerError] = useState<string | null>(null);
@@ -92,9 +94,7 @@ export function IdeasBoxSection() {
       setSubmittedId(data.submissionId ?? "CFM-RECEIVED");
       setForm(INITIAL_FORM);
     } catch {
-      setServerError(
-        "Network error while contacting the Presidential Office. Please check your connection and try again."
-      );
+      setServerError(ideasBox.networkError);
     } finally {
       setIsSubmitting(false);
     }
@@ -112,7 +112,7 @@ export function IdeasBoxSection() {
             <p className="font-mono text-xs uppercase tracking-[0.28em] text-[#101D35]/70">
               ★ {ideasBox.eyebrow}
             </p>
-            <h2 className="mt-3 font-display text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-[#101D35] leading-[0.98]">
+            <h2 className="mt-3 font-display text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-[#101D35] leading-[1.02]">
               {ideasBox.title}
             </h2>
 
@@ -130,11 +130,10 @@ export function IdeasBoxSection() {
                 />
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#101D35] font-semibold">
-                    DIRECT TO EXECUTIVE DESK
+                    {ideasBox.deskTitle}
                   </p>
                   <p className="mt-1 text-sm text-[#171717]/75 leading-relaxed">
-                    Every submission is logged directly into the official CFM
-                    Club ledger for review by Vini and the cabinet.
+                    {ideasBox.deskDesc}
                   </p>
                 </div>
               </div>
@@ -152,7 +151,7 @@ export function IdeasBoxSection() {
                 >
                   <div className="animate-stamp-in mb-6 inline-flex items-center gap-2 border-2 border-[#101D35] bg-[#D6AD60] px-5 py-2 font-mono text-xs font-bold uppercase tracking-[0.25em] text-[#101D35]">
                     <span>★</span>
-                    <span>RECEIVED &amp; STAMPED</span>
+                    <span>{ideasBox.successBadge}</span>
                     <span>★</span>
                   </div>
 
@@ -166,7 +165,7 @@ export function IdeasBoxSection() {
                   </h3>
 
                   <p className="mt-4 font-mono text-xs uppercase tracking-[0.22em] text-[#171717]/70">
-                    DISPATCH REFERENCE:{" "}
+                    {ideasBox.dispatchRef}{" "}
                     <span className="font-semibold text-[#101D35]">
                       {submittedId}
                     </span>
@@ -177,17 +176,17 @@ export function IdeasBoxSection() {
                     onClick={() => setSubmittedId(null)}
                     className="mt-8 inline-flex items-center justify-center border border-[#101D35] bg-[#101D35] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#F6F1E8] transition-colors hover:bg-[#D6AD60] hover:text-[#101D35] hover:border-[#D6AD60]"
                   >
-                    SUBMIT ANOTHER IDEA →
+                    {ideasBox.submitAnother}
                   </button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-6">
                   <div className="flex items-center justify-between border-b border-[#101D35]/15 pb-4">
                     <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#101D35] font-semibold">
-                      FORM CFM-2026 // IDEA DISPATCH
+                      {ideasBox.formCode}
                     </span>
                     <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#171717]/55">
-                      * REQUIRED
+                      {ideasBox.requiredNote}
                     </span>
                   </div>
 
@@ -211,7 +210,7 @@ export function IdeasBoxSection() {
                       className="border border-red-800/30 bg-red-50 px-4 py-3 text-sm text-red-900"
                     >
                       <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-red-800 mb-1">
-                        OFFICE NOTICE
+                        {ideasBox.officeNotice}
                       </p>
                       <p>{serverError}</p>
                     </div>
@@ -223,7 +222,7 @@ export function IdeasBoxSection() {
                       htmlFor="idea-title"
                       className="block font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#101D35] mb-2"
                     >
-                      Idea Title *
+                      {ideasBox.titleLabel}
                     </label>
                     <input
                       id="idea-title"
@@ -233,7 +232,7 @@ export function IdeasBoxSection() {
                       maxLength={120}
                       value={form.title}
                       onChange={handleChange}
-                      placeholder="e.g., 24-Hour Campus Buildathon & Espresso Bar"
+                      placeholder={ideasBox.titlePlaceholder}
                       aria-invalid={Boolean(fieldErrors.title)}
                       aria-describedby={
                         fieldErrors.title ? "idea-title-error" : undefined
@@ -256,7 +255,7 @@ export function IdeasBoxSection() {
                       htmlFor="idea-category"
                       className="block font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#101D35] mb-2"
                     >
-                      Category *
+                      {ideasBox.categoryLabel}
                     </label>
                     <select
                       id="idea-category"
@@ -269,7 +268,7 @@ export function IdeasBoxSection() {
                     >
                       {IDEA_CATEGORIES.map((cat) => (
                         <option key={cat} value={cat}>
-                          {cat}
+                          {ideasBox.categories[cat]}
                         </option>
                       ))}
                     </select>
@@ -286,7 +285,7 @@ export function IdeasBoxSection() {
                       htmlFor="idea-description"
                       className="block font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#101D35] mb-2"
                     >
-                      Idea Description *
+                      {ideasBox.descriptionLabel}
                     </label>
                     <textarea
                       id="idea-description"
@@ -296,7 +295,7 @@ export function IdeasBoxSection() {
                       maxLength={2000}
                       value={form.description}
                       onChange={handleChange}
-                      placeholder="Explain what CFM should do, who it helps, and why Vini should sign it into law..."
+                      placeholder={ideasBox.descriptionPlaceholder}
                       aria-invalid={Boolean(fieldErrors.description)}
                       aria-describedby={
                         fieldErrors.description
@@ -322,9 +321,9 @@ export function IdeasBoxSection() {
                         htmlFor="idea-name"
                         className="block font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#101D35] mb-2"
                       >
-                        Your Name{" "}
+                        {ideasBox.nameLabel}{" "}
                         <span className="font-normal text-[#171717]/50">
-                          (Optional)
+                          {ideasBox.optionalTag}
                         </span>
                       </label>
                       <input
@@ -334,7 +333,7 @@ export function IdeasBoxSection() {
                         maxLength={80}
                         value={form.name}
                         onChange={handleChange}
-                        placeholder="Citizen of CFM"
+                        placeholder={ideasBox.namePlaceholder}
                         aria-invalid={Boolean(fieldErrors.name)}
                         className="w-full border border-[#101D35]/30 bg-[#F6F1E8]/40 px-4 py-3 text-base text-[#171717] placeholder:text-[#171717]/40 transition-colors focus:border-[#101D35] focus:bg-[#FFFFFF] focus:outline-none"
                       />
@@ -350,9 +349,9 @@ export function IdeasBoxSection() {
                         htmlFor="idea-email"
                         className="block font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#101D35] mb-2"
                       >
-                        Email{" "}
+                        {ideasBox.emailLabel}{" "}
                         <span className="font-normal text-[#171717]/50">
-                          (Optional)
+                          {ideasBox.optionalTag}
                         </span>
                       </label>
                       <input
@@ -362,7 +361,7 @@ export function IdeasBoxSection() {
                         maxLength={120}
                         value={form.email}
                         onChange={handleChange}
-                        placeholder="you@university.edu"
+                        placeholder={ideasBox.emailPlaceholder}
                         aria-invalid={Boolean(fieldErrors.email)}
                         className="w-full border border-[#101D35]/30 bg-[#F6F1E8]/40 px-4 py-3 text-base text-[#171717] placeholder:text-[#171717]/40 transition-colors focus:border-[#101D35] focus:bg-[#FFFFFF] focus:outline-none"
                       />
@@ -381,7 +380,7 @@ export function IdeasBoxSection() {
                       className="w-full border border-[#101D35] bg-[#101D35] px-8 py-4 font-mono text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-[#F6F1E8] transition-all duration-300 hover:bg-[#D6AD60] hover:text-[#101D35] hover:border-[#D6AD60] disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6AD60]"
                     >
                       {isSubmitting
-                        ? "TRANSMITTING TO PRESIDENTIAL OFFICE..."
+                        ? ideasBox.submittingLabel
                         : ideasBox.submitLabel}
                     </button>
                   </div>

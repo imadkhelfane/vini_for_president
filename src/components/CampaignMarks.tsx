@@ -7,142 +7,32 @@ interface SealProps {
 }
 
 /**
- * Original Presidential Campaign Seal SVG for Vini / CFM Club.
+ * Official CFM Club Logo / Presidential Campaign Seal.
+ * Uses public/images/logoCFM.png.
  */
 export function PresidentialSeal({
   className = "w-24 h-24",
   variant = "dark",
   spin = false,
 }: SealProps) {
-  const strokeColor = variant === "dark" ? "#D6AD60" : "#101D35";
-  const textColor = variant === "dark" ? "#D6AD60" : "#101D35";
-  const innerBg = variant === "dark" ? "#101D35" : "#F6F1E8";
+  const ringClass =
+    variant === "dark"
+      ? "border-2 border-[#D6AD60] bg-[#FFFFFF] shadow-[0_0_0_3px_rgba(214,173,96,0.2)]"
+      : "border-2 border-[#D6AD60] bg-[#FFFFFF] shadow-[0_0_0_2px_rgba(16,29,53,0.12)]";
 
   return (
-    <svg
-      viewBox="0 0 160 160"
-      className={className}
-      aria-label="Vini for President Official Campaign Seal"
-      role="img"
+    <div
+      className={`relative rounded-full p-0.5 overflow-hidden shrink-0 ${ringClass} ${className}`}
     >
-      <defs>
-        <path
-          id={`seal-top-${variant}`}
-          d="M 28,80 A 52,52 0 1,1 132,80"
-        />
-        <path
-          id={`seal-bottom-${variant}`}
-          d="M 132,80 A 52,52 0 1,1 28,80"
-        />
-      </defs>
-
-      {/* Outer rings */}
-      <circle
-        cx="80"
-        cy="80"
-        r="76"
-        fill={innerBg}
-        stroke={strokeColor}
-        strokeWidth="1.5"
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/images/logoCFM.png"
+        alt="CFM Club Official Logo"
+        className={`h-full w-full rounded-full object-cover ${
+          spin ? "animate-seal-spin" : ""
+        }`}
       />
-      <circle
-        cx="80"
-        cy="80"
-        r="70"
-        fill="none"
-        stroke={strokeColor}
-        strokeWidth="0.75"
-        strokeDasharray="2 3"
-      />
-      <circle
-        cx="80"
-        cy="80"
-        r="40"
-        fill="none"
-        stroke={strokeColor}
-        strokeWidth="1"
-      />
-
-      {/* Rotating circular typography */}
-      <g className={spin ? "animate-seal-spin origin-center" : undefined}>
-        <text
-          fill={textColor}
-          fontSize="9.2"
-          fontWeight="600"
-          letterSpacing="2.6"
-          className="font-mono uppercase"
-        >
-          <textPath
-            href={`#seal-top-${variant}`}
-            startOffset="50%"
-            textAnchor="middle"
-          >
-            VINI FOR PRESIDENT
-          </textPath>
-        </text>
-        <text
-          fill={textColor}
-          fontSize="8.5"
-          fontWeight="500"
-          letterSpacing="2.4"
-          className="font-mono uppercase"
-        >
-          <textPath
-            href={`#seal-bottom-${variant}`}
-            startOffset="50%"
-            textAnchor="middle"
-          >
-            • CFM CLUB • ONE VISION •
-          </textPath>
-        </text>
-      </g>
-
-      {/* Center Crest: Three Stars + Monogram */}
-      <g fill={strokeColor}>
-        <polygon points="80,48 82.2,54.4 89,54.4 83.5,58.3 85.6,64.7 80,60.8 74.4,64.7 76.5,58.3 71,54.4 77.8,54.4" />
-        <polygon
-          points="62,60 63.3,63.8 67.3,63.8 64.1,66.1 65.3,69.9 62,67.6 58.7,69.9 59.9,66.1 56.7,63.8 60.7,63.8"
-          opacity="0.85"
-        />
-        <polygon
-          points="98,60 99.3,63.8 103.3,63.8 100.1,66.1 101.3,69.9 98,67.6 94.7,69.9 95.9,66.1 92.7,63.8 96.7,63.8"
-          opacity="0.85"
-        />
-      </g>
-
-      <text
-        x="80"
-        y="91"
-        textAnchor="middle"
-        fill={textColor}
-        fontSize="20"
-        fontWeight="700"
-        letterSpacing="1.5"
-        className="font-display"
-      >
-        V
-      </text>
-      <line
-        x1="64"
-        y1="97"
-        x2="96"
-        y2="97"
-        stroke={strokeColor}
-        strokeWidth="1"
-      />
-      <text
-        x="80"
-        y="108"
-        textAnchor="middle"
-        fill={textColor}
-        fontSize="7.5"
-        fontWeight="600"
-        letterSpacing="2"
-        className="font-mono"
-      >
-        CFM
-      </text>
-    </svg>
+    </div>
   );
 }
 

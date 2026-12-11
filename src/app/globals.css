@@ -25,6 +25,15 @@ body {
   overflow-x: hidden;
 }
 
+html[lang="ar"] body {
+  font-family: var(--font-arabic), var(--font-sans), system-ui, sans-serif;
+}
+
+html[lang="ar"] .font-mono,
+html[lang="ar"] .font-display {
+  letter-spacing: 0 !important;
+}
+
 /* Subtle archival paper texture overlay */
 .paper-grain {
   background-image: radial-gradient(

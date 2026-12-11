@@ -1,10 +1,13 @@
+"use client";
+
 import React from "react";
-import { CAMPAIGN_CONFIG } from "@/data/campaign";
 import { Reveal } from "@/components/Reveal";
 import { StarMotif } from "@/components/CampaignMarks";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export function CampaignPromisesSection() {
-  const { promises } = CAMPAIGN_CONFIG;
+  const { t } = useLanguage();
+  const { promises } = t;
 
   return (
     <section
@@ -18,7 +21,7 @@ export function CampaignPromisesSection() {
               <p className="font-mono text-xs uppercase tracking-[0.28em] text-[#D6AD60]">
                 ★ {promises.eyebrow}
               </p>
-              <h2 className="mt-3 font-display text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tight text-[#FFFFFF] leading-[0.95]">
+              <h2 className="mt-3 font-display text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tight text-[#FFFFFF] leading-[0.98]">
                 {promises.title}
               </h2>
             </div>
@@ -33,9 +36,7 @@ export function CampaignPromisesSection() {
         {/* Political Poster Grid */}
         <div className="mt-12 grid grid-cols-1 md:grid-cols-6 gap-px bg-[#D6AD60]/25 border border-[#D6AD60]/25">
           {promises.items.map((promise, index) => {
-            // Asymmetric broadsheet layout: first 2 span 3 cols, next 3 span 2 cols on desktop
-            const colSpan =
-              index < 2 ? "md:col-span-3" : "md:col-span-2";
+            const colSpan = index < 2 ? "md:col-span-3" : "md:col-span-2";
 
             return (
               <Reveal
@@ -53,7 +54,7 @@ export function CampaignPromisesSection() {
                     </span>
                   </div>
 
-                  <h3 className="font-display text-2xl sm:text-3xl font-bold leading-[1.15] text-[#FFFFFF] group-hover:text-[#E5C787] transition-colors">
+                  <h3 className="font-display text-2xl sm:text-3xl font-bold leading-[1.2] text-[#FFFFFF] group-hover:text-[#E5C787] transition-colors">
                     {promise.headline}
                   </h3>
                 </div>

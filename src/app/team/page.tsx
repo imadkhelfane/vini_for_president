@@ -1,5 +1,6 @@
+"use client";
+
 import React from "react";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -10,16 +11,14 @@ import {
   StarMotif,
 } from "@/components/CampaignMarks";
 import { TeamMemberCard } from "@/components/TeamMemberCard";
-import { TEAM_MEMBERS, TEAM_PAGE_CONFIG } from "@/data/team";
-
-export const metadata: Metadata = {
-  title: "Meet the Team — VINI FOR PRESIDENT | CFM Club",
-  description: TEAM_PAGE_CONFIG.subtitle,
-};
+import { useLanguage } from "@/components/LanguageProvider";
 
 export default function MeetTheTeamPage() {
-  const president = TEAM_MEMBERS.find((m) => m.tier === "president");
-  const executives = TEAM_MEMBERS.filter((m) => m.tier === "executive");
+  const { t } = useLanguage();
+  const { teamPage } = t;
+
+  const president = teamPage.members.find((m) => m.tier === "president");
+  const executives = teamPage.members.filter((m) => m.tier === "executive");
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F1E8] text-[#171717]">
@@ -32,13 +31,13 @@ export default function MeetTheTeamPage() {
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10 border-b border-[#D6AD60]/30 pb-12">
               <div className="max-w-3xl">
                 <p className="font-mono text-xs uppercase tracking-[0.28em] text-[#D6AD60]">
-                  ★ {TEAM_PAGE_CONFIG.eyebrow}
+                  ★ {teamPage.eyebrow}
                 </p>
-                <h1 className="mt-4 font-display text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tight text-[#FFFFFF] leading-[0.96]">
-                  {TEAM_PAGE_CONFIG.title}
+                <h1 className="mt-4 font-display text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tight text-[#FFFFFF] leading-[0.98]">
+                  {teamPage.title}
                 </h1>
                 <p className="mt-6 text-base sm:text-xl leading-relaxed text-[#F6F1E8]/85 max-w-2xl">
-                  {TEAM_PAGE_CONFIG.subtitle}
+                  {teamPage.subtitle}
                 </p>
               </div>
 
@@ -48,24 +47,24 @@ export default function MeetTheTeamPage() {
                   spin
                   className="h-20 w-20 sm:h-24 sm:w-24"
                 />
-                <div className="border-l border-[#D6AD60]/40 pl-4">
+                <div className="border-s border-[#D6AD60]/40 ps-4">
                   <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#D6AD60]">
-                    LEADERSHIP ROSTER
+                    {teamPage.rosterLabel}
                   </p>
                   <p className="mt-1 font-display text-lg font-bold text-[#FFFFFF]">
-                    3 Executive Offices
+                    {teamPage.rosterCount}
                   </p>
                 </div>
               </div>
             </div>
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.22em] text-[#F6F1E8]/70">
-              <span>ORGANIZATIONAL CHARTER // 2026–2027</span>
+              <span>{teamPage.charter}</span>
               <Link
                 href="/#ideas-box"
                 className="text-[#D6AD60] transition-colors hover:text-[#FFFFFF]"
               >
-                SUBMIT AN IDEA TO THE CABINET →
+                {teamPage.submitIdeaLink}
               </Link>
             </div>
           </div>
@@ -79,10 +78,10 @@ export default function MeetTheTeamPage() {
               <Reveal>
                 <div className="mb-6 flex items-center justify-between">
                   <span className="font-mono text-xs uppercase tracking-[0.26em] text-[#101D35]/70">
-                    TIER 01 // THE PRESIDENCY
+                    {teamPage.tier1Label}
                   </span>
                   <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#101D35]/60">
-                    01 OF 03
+                    {teamPage.tier1Count}
                   </span>
                 </div>
                 <div className="mx-auto max-w-4xl">
@@ -91,7 +90,6 @@ export default function MeetTheTeamPage() {
               </Reveal>
             )}
 
-            {/* Architectural Connector */}
             <div className="my-14 sm:my-16">
               <SectionDivider theme="cream" />
             </div>
@@ -100,10 +98,10 @@ export default function MeetTheTeamPage() {
             <Reveal delayMs={80}>
               <div className="mb-8 text-center">
                 <p className="font-mono text-xs uppercase tracking-[0.28em] text-[#D6AD60] bg-[#101D35] inline-block px-3 py-1">
-                  TIER 02 // EXECUTIVE LEADERSHIP
+                  {teamPage.tier2Badge}
                 </p>
                 <h2 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-[#101D35]">
-                  Vice President &amp; Secretary General
+                  {teamPage.tier2Title}
                 </h2>
               </div>
 
@@ -121,17 +119,17 @@ export default function MeetTheTeamPage() {
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                   <div>
                     <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#101D35]/70">
-                      OPEN DOOR POLICY
+                      {teamPage.openDoorLabel}
                     </p>
                     <h3 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#101D35]">
-                      Have a bold idea for the executive team?
+                      {teamPage.openDoorTitle}
                     </h3>
                   </div>
                   <Link
                     href="/#ideas-box"
                     className="inline-flex items-center justify-center border border-[#101D35] bg-[#101D35] px-7 py-4 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#F6F1E8] transition-colors hover:bg-[#D6AD60] hover:text-[#101D35] hover:border-[#D6AD60] shrink-0"
                   >
-                    SUBMIT TO IDEAS BOX →
+                    {teamPage.openDoorCta}
                   </Link>
                 </div>
               </div>

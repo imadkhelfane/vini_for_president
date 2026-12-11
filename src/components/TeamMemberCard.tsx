@@ -1,23 +1,24 @@
 "use client";
 
 import React, { useState } from "react";
-import type { TeamMember } from "@/data/team";
+import type { LocalizedTeamMember } from "@/data/i18n";
 import { PresidentialSeal } from "@/components/CampaignMarks";
+import { useLanguage } from "@/components/LanguageProvider";
 
 interface TeamMemberCardProps {
-  member: TeamMember;
+  member: LocalizedTeamMember;
 }
 
 export function TeamMemberCard({ member }: TeamMemberCardProps) {
   const [imgError, setImgError] = useState(false);
   const [expanded, setExpanded] = useState(false);
+  const { t, dir } = useLanguage();
 
   const isPresident = member.tier === "president";
 
   if (isPresident) {
     return (
       <article className="group relative border-2 border-[#D6AD60] bg-[#101D35] text-[#F6F1E8] p-5 sm:p-8 lg:p-10 shadow-[6px_6px_0px_0px_#D6AD60] sm:shadow-[12px_12px_0px_0px_#D6AD60] transition-transform duration-500 hover:-translate-y-1">
-        {/* Gold corner brackets */}
         <span
           className="pointer-events-none absolute top-3 left-3 h-5 w-5 border-t border-l border-[#D6AD60]"
           aria-hidden="true"
@@ -36,7 +37,6 @@ export function TeamMemberCard({ member }: TeamMemberCardProps) {
         />
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-          {/* Portrait */}
           <div className="md:col-span-5 relative overflow-hidden border border-[#D6AD60]/45 bg-[#0B1527] aspect-[4/5]">
             {!imgError ? (
               <>
@@ -56,17 +56,15 @@ export function TeamMemberCard({ member }: TeamMemberCardProps) {
               <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center navy-grid">
                 <PresidentialSeal variant="dark" className="h-24 w-24 mb-4" />
                 <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#D6AD60]">
-                  PRESIDENTIAL PORTRAIT
+                  {t.teamPage.portraitPlaceholder}
                 </p>
                 <p className="mt-2 font-mono text-[10px] text-[#F6F1E8]/70">
-                  Add photo at{" "}
                   <code className="text-[#D6AD60]">public{member.imagePath}</code>
                 </p>
               </div>
             )}
           </div>
 
-          {/* Details */}
           <div className="md:col-span-7 flex flex-col justify-between">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D6AD60]/30 pb-4">
@@ -74,7 +72,7 @@ export function TeamMemberCard({ member }: TeamMemberCardProps) {
                   ★ {member.officeCode}
                 </span>
                 <span className="border border-[#D6AD60] bg-[#D6AD60] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#101D35]">
-                  CFM PRESIDENT
+                  {t.teamPage.presidentBadge}
                 </span>
               </div>
 
@@ -99,12 +97,14 @@ export function TeamMemberCard({ member }: TeamMemberCardProps) {
                 aria-expanded={expanded}
                 className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-[#D6AD60] transition-colors hover:text-[#FFFFFF]"
               >
-                <span>{expanded ? "Hide Office Mandate" : "Read Office Mandate"}</span>
+                <span>
+                  {expanded ? t.teamPage.hideMandate : t.teamPage.readMandate}
+                </span>
                 <span aria-hidden="true">{expanded ? "↑" : "↓"}</span>
               </button>
 
               {expanded && (
-                <p className="mt-3 border-l-2 border-[#D6AD60] pl-4 text-sm leading-relaxed text-[#F6F1E8]/80">
+                <p className="mt-3 border-s-2 border-[#D6AD60] ps-4 text-sm leading-relaxed text-[#F6F1E8]/80">
                   {member.mandate}
                 </p>
               )}
@@ -117,7 +117,6 @@ export function TeamMemberCard({ member }: TeamMemberCardProps) {
 
   return (
     <article className="group flex h-full flex-col border border-[#101D35]/20 bg-[#FFFFFF] transition-all duration-300 hover:border-[#101D35] hover:-translate-y-1 hover:shadow-[6px_6px_0px_0px_#101D35]">
-      {/* Portrait Frame */}
       <div className="relative aspect-[4/4.3] w-full overflow-hidden border-b border-[#101D35]/15 bg-[#EAE2D3]">
         {!imgError ? (
           <>
@@ -135,7 +134,6 @@ export function TeamMemberCard({ member }: TeamMemberCardProps) {
           </>
         ) : (
           <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-[#F6F1E8] to-[#EAE2D3]">
-            {/* Neutral silhouette emblem */}
             <div className="mb-3 flex h-16 w-16 items-center justify-center border border-[#101D35]/25 bg-[#FFFFFF]">
               <svg
                 viewBox="0 0 48 48"
@@ -150,7 +148,7 @@ export function TeamMemberCard({ member }: TeamMemberCardProps) {
               </svg>
             </div>
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#101D35]/60">
-              PORTRAIT PLACEHOLDER
+              {t.teamPage.portraitPlaceholder}
             </p>
             <p className="mt-1 font-mono text-[9px] text-[#171717]/45 break-all px-2">
               public{member.imagePath}
@@ -158,12 +156,11 @@ export function TeamMemberCard({ member }: TeamMemberCardProps) {
           </div>
         )}
 
-        <span className="absolute top-3 left-3 border border-[#101D35]/20 bg-[#FFFFFF]/95 px-2.5 py-1 font-mono text-[9px] font-semibold uppercase tracking-[0.2em] text-[#101D35]">
+        <span className="absolute top-3 start-3 border border-[#101D35]/20 bg-[#FFFFFF]/95 px-2.5 py-1 font-mono text-[9px] font-semibold uppercase tracking-[0.2em] text-[#101D35]">
           {member.officeCode}
         </span>
       </div>
 
-      {/* Card Body */}
       <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
         <div>
           <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#D6AD60] bg-[#101D35] inline-block px-2.5 py-1">
@@ -192,12 +189,18 @@ export function TeamMemberCard({ member }: TeamMemberCardProps) {
             aria-expanded={expanded}
             className="inline-flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#101D35] transition-colors hover:text-[#D6AD60]"
           >
-            <span>{expanded ? "Hide Mandate" : "View Mandate"}</span>
-            <span aria-hidden="true">{expanded ? "↑" : "→"}</span>
+            <span>
+              {expanded
+                ? t.teamPage.hideShortMandate
+                : t.teamPage.viewMandate}
+            </span>
+            <span aria-hidden="true">
+              {expanded ? "↑" : dir === "rtl" ? "←" : "→"}
+            </span>
           </button>
 
           {expanded && (
-            <p className="mt-3 border-l-2 border-[#D6AD60] pl-3 text-xs leading-relaxed text-[#171717]/75">
+            <p className="mt-3 border-s-2 border-[#D6AD60] ps-3 text-xs leading-relaxed text-[#171717]/75">
               {member.mandate}
             </p>
           )}
