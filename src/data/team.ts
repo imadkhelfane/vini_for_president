@@ -35,7 +35,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: "president",
     officeCode: "OFFICE 01 // COMMANDER-IN-CHIEF",
-    name: CAMPAIGN_CONFIG.candidate.name,
+    name: "Belhadj Mohamed Houssam Eddine",
     position: "President",
     department: "Executive Office",
     tier: "president",

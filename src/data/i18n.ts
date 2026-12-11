@@ -330,7 +330,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         {
           id: "president",
           officeCode: "OFFICE 01 // COMMANDER-IN-CHIEF",
-          name: "Vini",
+          name: "Belhadj Mohamed Houssam Eddine",
           position: "President",
           department: "Executive Office",
           tier: "president",
@@ -561,7 +561,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         {
           id: "president",
           officeCode: "BUREAU 01 // COMMANDANT EN CHEF",
-          name: "Vini",
+          name: "Belhadj Mohamed Houssam Eddine",
           position: "Président",
           department: "Bureau Exécutif",
           tier: "president",
@@ -790,7 +790,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         {
           id: "president",
           officeCode: "المكتب 01 // القائد الأعلى",
-          name: "فيني",
+          name: "بلحاج محمد حسام الدين",
           position: "الرئيس",
           department: "مكتب الرئاسة",
           tier: "president",
