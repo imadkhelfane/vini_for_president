@@ -1,6 +1,3 @@
-import { google } from "googleapis";
-import type { IdeaCategory } from "@/data/campaign";
-
 export class SheetsConfigurationError extends Error {
   constructor(message: string) {
     super(message);
@@ -8,102 +5,39 @@ export class SheetsConfigurationError extends Error {
   }
 }
 
-export interface SheetIdeaRow {
+export interface IdeaSubmissionRow {
   submissionId: string;
   submissionDate: string;
   title: string;
   description: string;
-  category: IdeaCategory;
+  category: string;
   name: string;
   email: string;
 }
 
-const SHEET_HEADERS = [
-  "Submission ID",
-  "Submission Date",
-  "Idea Title",
-  "Description",
-  "Category",
-  "Name",
-  "Email",
-];
+export async function appendIdeaToSheet(row: IdeaSubmissionRow): Promise<void> {
+  const webhookUrl = process.env.APPS_SCRIPT_WEBHOOK_URL;
+  const secret = process.env.APPS_SCRIPT_SECRET;
 
-function getSheetsConfig() {
-  const spreadsheetId = process.env.GOOGLE_SHEETS_SPREADSHEET_ID?.trim();
-  const clientEmail = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL?.trim();
-  const rawPrivateKey = process.env.GOOGLE_PRIVATE_KEY;
-  const sheetName =
-    process.env.GOOGLE_SHEETS_SHEET_NAME?.trim() || "Ideas";
-
-  if (!spreadsheetId || !clientEmail || !rawPrivateKey) {
+  if (!webhookUrl || !secret) {
     throw new SheetsConfigurationError(
-      "Google Sheets integration is not configured yet. Please set GOOGLE_SHEETS_SPREADSHEET_ID, GOOGLE_SERVICE_ACCOUNT_EMAIL, and GOOGLE_PRIVATE_KEY in your environment variables."
+      "Google Apps Script webhook is not configured."
     );
   }
 
-  const privateKey = rawPrivateKey.replace(/\\n/g, "\n");
-
-  return {
-    spreadsheetId,
-    clientEmail,
-    privateKey,
-    sheetName,
-  };
-}
-
-/**
- * Appends a validated idea submission to Google Sheets using a Service Account.
- * Automatically writes the header row if row 1 is empty.
- */
-export async function appendIdeaToSheet(row: SheetIdeaRow): Promise<void> {
-  const { spreadsheetId, clientEmail, privateKey, sheetName } =
-    getSheetsConfig();
-
-  const auth = new google.auth.JWT({
-    email: clientEmail,
-    key: privateKey,
-    scopes: ["https://www.googleapis.com/auth/spreadsheets"],
+  const response = await fetch(webhookUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...row, secret }),
+    redirect: "follow",
   });
 
-  const sheets = google.sheets({ version: "v4", auth });
-
-  // Ensure the header row exists in A1:G1
-  const headerRange = `${sheetName}!A1:G1`;
-  const existing = await sheets.spreadsheets.values.get({
-    spreadsheetId,
-    range: headerRange,
-  });
-
-  const firstRow = existing.data.values?.[0];
-  if (!firstRow || firstRow.length === 0) {
-    await sheets.spreadsheets.values.update({
-      spreadsheetId,
-      range: headerRange,
-      valueInputOption: "RAW",
-      requestBody: {
-        values: [SHEET_HEADERS],
-      },
-    });
+  if (!response.ok) {
+    throw new Error(`Apps Script responded with status ${response.status}`);
   }
 
-  // Append the idea row
-  await sheets.spreadsheets.values.append({
-    spreadsheetId,
-    range: `${sheetName}!A:G`,
-    valueInputOption: "USER_ENTERED",
-    insertDataOption: "INSERT_ROWS",
-    requestBody: {
-      values: [
-        [
-          row.submissionId,
-          row.submissionDate,
-          row.title,
-          row.description,
-          row.category,
-          row.name || "Anonymous",
-          row.email || "",
-        ],
-      ],
-    },
-  });
+  const result = (await response.json()) as { ok?: boolean; error?: string };
+  if (!result.ok) {
+    throw new Error(result.error || "Apps Script failed to append row.");
+  }
 }

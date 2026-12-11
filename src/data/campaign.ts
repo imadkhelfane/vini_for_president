@@ -34,7 +34,7 @@ export const CAMPAIGN_CONFIG = {
   siteDescription:
     "One Club. One Vision. Infinite Ideas. The official-unofficial presidential campaign for Vini, President of CFM Club.",
   candidate: {
-    name: "Vini",
+    name: "belhadj mohamed houssam eddine (AKA VINI)",
     position: "President of CFM Club",
     organization: "CFM Club",
     term: "2026–2027 Administration",
@@ -98,11 +98,12 @@ export const CAMPAIGN_CONFIG = {
     subtitle:
       "A five-point legislative blueprint drafted in good faith, high spirits, and questionable amounts of espresso.",
     items: [
-      {
+            {
         code: "BILL NO. 01",
-        headline: "A hackathon in every corner.",
+        headline:
+          "Free coffee for revolutionary ideas (subject to presidential approval).",
         detail:
-          "From first-time builders to seasoned finalists, every semester deserves flagship buildathons with real mentors, real demos, and zero filler.",
+          "Submit a genuinely transformative club proposal and the executive branch will personally consider sponsoring your next cup.",
         stamp: "PRIORITY",
       },
       {
@@ -112,12 +113,11 @@ export const CAMPAIGN_CONFIG = {
           "If a calendar week looks suspiciously empty, the Presidential Office reserves the right to schedule a mixer, speaker night, or build jam.",
         stamp: "RATIFIED",
       },
-      {
+            {
         code: "BILL NO. 03",
-        headline:
-          "Free coffee for revolutionary ideas (subject to presidential approval).",
+        headline: "A hackathon in every corner.",
         detail:
-          "Submit a genuinely transformative club proposal and the executive branch will personally consider sponsoring your next cup.",
+          "From first-time builders to seasoned finalists, every semester deserves flagship buildathons with real mentors, real demos, and zero filler.",
         stamp: "PROPOSED",
       },
       {
@@ -129,9 +129,9 @@ export const CAMPAIGN_CONFIG = {
       },
       {
         code: "BILL NO. 05",
-        headline: "A five-year plan to eliminate boring club meetings.",
+        headline: "A two-year plan to rise with our club's standards.",
         detail:
-          "If a meeting could have been a two-line announcement, it will be. Club time belongs to creating, connecting, and shipping.",
+          "the image of our club is the image of us after all.",
         stamp: "MANDATE",
       },
     ] satisfies CampaignPromise[],

@@ -1,6 +1,6 @@
 import { CAMPAIGN_CONFIG } from "@/data/campaign";
 
-export type TeamTier = "president" | "executive" | "department";
+export type TeamTier = "president" | "executive";
 
 export interface TeamMember {
   id: string;
@@ -26,9 +26,9 @@ export const TEAM_PAGE_CONFIG = {
 } as const;
 
 /**
- * CENTRALIZED TEAM DIRECTORY (8 POSITIONS)
+ * CENTRALIZED TEAM DIRECTORY (3 POSITIONS)
  * --------------------------------------
- * Update names, photographs, departments, and descriptions here.
+ * Update names, photographs, and descriptions here.
  */
 export const TEAM_MEMBERS: TeamMember[] = [
   // Row 1 — President
@@ -50,20 +50,20 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: "vice-president",
     officeCode: "OFFICE 02 // EXECUTIVE",
-    name: "Name to be announced",
+    name: "Haouem Haider",
     position: "Vice President",
     department: "Executive Office",
     tier: "executive",
     imagePath: "/images/team/vice-president.jpg",
     description:
-      "Co-architect of the presidential agenda, keeping departments aligned and turning ambitious campaign promises into reality.",
+      "Co-architect of the presidential agenda, keeping initiatives aligned and turning ambitious campaign promises into reality.",
     mandate:
-      "Oversees cross-departmental execution, steps in whenever Vini is double-booked, and champions member initiatives.",
+      "Oversees executive execution, steps in whenever Vini is double-booked, and champions member initiatives.",
   },
   {
     id: "secretary-general",
     officeCode: "OFFICE 03 // EXECUTIVE",
-    name: "Name to be announced",
+    name: "Chaima Amrouche",
     position: "Secretary General",
     department: "Executive Secretariat",
     tier: "executive",
@@ -72,72 +72,5 @@ export const TEAM_MEMBERS: TeamMember[] = [
       "Keeper of the official CFM ledger, ensuring club operations run with precision and zero boring-meeting bloat.",
     mandate:
       "Manages club records, meeting agendas, official communications, and institutional continuity.",
-  },
-
-  // Row 3 — Department Heads
-  {
-    id: "events-head",
-    officeCode: "DEPT 01 // OPERATIONS",
-    name: "Name to be announced",
-    position: "Head of Events Department",
-    department: "Events Department",
-    tier: "department",
-    imagePath: "/images/team/events-head.jpg",
-    description:
-      "Responsible for making sure no calendar week looks suspiciously empty—from mixers to flagship hackathons.",
-    mandate:
-      "Plans, schedules, and executes CFM workshops, buildathons, competitions, and campus socials.",
-  },
-  {
-    id: "marketing-head",
-    officeCode: "DEPT 02 // COMMUNICATIONS",
-    name: "Name to be announced",
-    position: "Head of Marketing Department",
-    department: "Marketing Department",
-    tier: "department",
-    imagePath: "/images/team/marketing-head.jpg",
-    description:
-      "Shapes the campaign voice, visual storytelling, and campus-wide hype for every CFM announcement.",
-    mandate:
-      "Leads brand identity, social campaigns, event promotion, and creative direction.",
-  },
-  {
-    id: "external-relations-head",
-    officeCode: "DEPT 03 // PARTNERSHIPS",
-    name: "Name to be announced",
-    position: "Head of External Relations Department",
-    department: "External Relations Department",
-    tier: "department",
-    imagePath: "/images/team/external-relations-head.jpg",
-    description:
-      "Builds bridges with industry sponsors, guest speakers, and partner organizations beyond campus.",
-    mandate:
-      "Cultivates sponsorships, speaker outreach, alumni ties, and inter-club collaborations.",
-  },
-  {
-    id: "hr-head",
-    officeCode: "DEPT 04 // PEOPLE",
-    name: "Name to be announced",
-    position: "Head of Human Resources Department",
-    department: "Human Resources Department",
-    tier: "department",
-    imagePath: "/images/team/hr-head.jpg",
-    description:
-      "Dedicated to member onboarding, team culture, and making sure every newcomer feels at home in CFM.",
-    mandate:
-      "Drives recruitment, member engagement, internal team health, and leadership development.",
-  },
-  {
-    id: "it-head",
-    officeCode: "DEPT 05 // TECHNOLOGY",
-    name: "Name to be announced",
-    position: "Head of IT Department",
-    department: "IT Department",
-    tier: "department",
-    imagePath: "/images/team/it-head.jpg",
-    description:
-      "Keeps the digital infrastructure, campaign platforms, and technical tooling fast, secure, and online.",
-    mandate:
-      "Maintains CFM websites, automation pipelines, technical workshops, and hackathon infrastructure.",
   },
 ];

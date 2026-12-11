@@ -62,7 +62,7 @@ All campaign copy is centralized in [`src/data/campaign.ts`](src/data/campaign.t
 - **`promises.items`**: Edit the playful bills under **WE HAVE A PLAN.**
 
 ### 3. Updating Meet the Team (`/team`)
-All 8 leadership positions (President, Vice President, Secretary General, and 5 Department Heads) are centralized in [`src/data/team.ts`](src/data/team.ts):
+All 3 executive positions (President, Vice President, and Secretary General) are centralized in [`src/data/team.ts`](file:///c:/Users/radits/Desktop/New%20folder%20(7)/src/data/team.ts):
 - Update `name`, `description`, `mandate`, or `department` in `TEAM_MEMBERS`.
 - Add member photographs under `public/images/team/` matching each `imagePath` (e.g., `public/images/team/vice-president.jpg`), or update `imagePath` in `src/data/team.ts`.
 

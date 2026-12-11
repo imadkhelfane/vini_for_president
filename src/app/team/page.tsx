@@ -20,7 +20,6 @@ export const metadata: Metadata = {
 export default function MeetTheTeamPage() {
   const president = TEAM_MEMBERS.find((m) => m.tier === "president");
   const executives = TEAM_MEMBERS.filter((m) => m.tier === "executive");
-  const departmentHeads = TEAM_MEMBERS.filter((m) => m.tier === "department");
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F1E8] text-[#171717]">
@@ -54,7 +53,7 @@ export default function MeetTheTeamPage() {
                     LEADERSHIP ROSTER
                   </p>
                   <p className="mt-1 font-display text-lg font-bold text-[#FFFFFF]">
-                    8 Executive Offices
+                    3 Executive Offices
                   </p>
                 </div>
               </div>
@@ -83,7 +82,7 @@ export default function MeetTheTeamPage() {
                     TIER 01 // THE PRESIDENCY
                   </span>
                   <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#101D35]/60">
-                    01 OF 08
+                    01 OF 03
                   </span>
                 </div>
                 <div className="mx-auto max-w-4xl">
@@ -115,36 +114,8 @@ export default function MeetTheTeamPage() {
               </div>
             </Reveal>
 
-            {/* Architectural Connector */}
-            <div className="my-14 sm:my-16">
-              <SectionDivider theme="cream" />
-            </div>
-
-            {/* Row 3: Five Department Heads */}
-            <Reveal delayMs={120}>
-              <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div>
-                  <p className="font-mono text-xs uppercase tracking-[0.28em] text-[#101D35]/70">
-                    TIER 03 // DEPARTMENT HEADS
-                  </p>
-                  <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-[#101D35]">
-                    The Five Departments of CFM
-                  </h2>
-                </div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#101D35]/65">
-                  EVENTS • MARKETING • EXTERNAL • HR • IT
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
-                {departmentHeads.map((member) => (
-                  <TeamMemberCard key={member.id} member={member} />
-                ))}
-              </div>
-            </Reveal>
-
             {/* Bottom Callout */}
-            <Reveal delayMs={160}>
+            <Reveal delayMs={140}>
               <div className="mt-20 border-2 border-[#101D35] bg-[#FFFFFF] p-8 sm:p-10">
                 <StarMotif variant="navy" className="mb-6" />
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -153,7 +124,7 @@ export default function MeetTheTeamPage() {
                       OPEN DOOR POLICY
                     </p>
                     <h3 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#101D35]">
-                      Have a bold idea for one of our departments?
+                      Have a bold idea for the executive team?
                     </h3>
                   </div>
                   <Link
